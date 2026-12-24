@@ -329,10 +329,12 @@ namespace Blueink.Client.Net.v2.RequestModel
         public virtual string Key { get; set; }
         [Newtonsoft.Json.JsonPropertyAttribute("initial_value")]
         public virtual string InitialValue { get; set; }
+        [Newtonsoft.Json.JsonPropertyAttribute("document_key", NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public virtual string DocumentKey { get; set; }
 
-        public static EnvelopeTemplateFieldValue Create(string key, string initialValue)
+        public static EnvelopeTemplateFieldValue Create(string key, string initialValue, string documentKey = null)
         {
-            return new EnvelopeTemplateFieldValue() { Key = key, InitialValue = initialValue };
+            return new EnvelopeTemplateFieldValue() { Key = key, InitialValue = initialValue, DocumentKey = documentKey };
         }
     }
 

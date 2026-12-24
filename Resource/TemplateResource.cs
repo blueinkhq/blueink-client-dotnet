@@ -432,6 +432,47 @@ namespace Blueink.Client.Net.v2.Resource
         }
 
         /// <summary>
+        /// Validates a Document Template (GET /templates/{id}/validate/).
+        /// Returns every validation message explaining why the template cannot
+        /// be used, or an empty list when the template is valid.
+        /// </summary>
+        public virtual ValidateTemplateRequest ValidateTemplate(string templateId)
+        {
+            return new ValidateTemplateRequest(service, templateId);
+        }
+
+        public class ValidateTemplateRequest : BlueinkClientBaseService<IList<string>>
+        {
+            public ValidateTemplateRequest(IClientService service, string templateId)
+                : base(service)
+            {
+                TemplateId = templateId;
+            }
+
+            public virtual string TemplateId { get; private set; }
+
+            public override string BuildUriRequest()
+            {
+                return RestPath;
+            }
+
+            public override string MethodName
+            {
+                get { return "validate"; }
+            }
+
+            public override string RestPath
+            {
+                get { return String.Format("templates/{0}/validate/", TemplateId); }
+            }
+
+            public override string HttpMethod
+            {
+                get { return "get"; }
+            }
+        }
+
+        /// <summary>
         /// Creates an embedded document template preparation session.
         /// </summary>
         public virtual CreateTemplatePreparationSessionRequest CreateTemplatePreparationSession(

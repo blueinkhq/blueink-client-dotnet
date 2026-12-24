@@ -99,6 +99,22 @@ namespace Blueink.Client.Net.v2.Tests
 
         #endregion
 
+        #region ValidateTemplate (GET)
+
+        [Test]
+        public void ValidateTemplate_ReturnsRequest_WithCorrectRestPathAndMethod()
+        {
+            using (var service = new BlueinkService(ValidApiKey))
+            {
+                var request = service.TemplateResource.ValidateTemplate("tmpl-1");
+
+                Assert.AreEqual("templates/tmpl-1/validate/", request.RestPath);
+                Assert.AreEqual("get", request.HttpMethod);
+            }
+        }
+
+        #endregion
+
         #region UpdateTemplateMetadata (PATCH)
 
         [Test]
