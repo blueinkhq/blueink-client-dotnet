@@ -166,6 +166,15 @@ namespace Blueink.Client.Net.v2.Tests
             Assert.AreEqual("Ada", bundle.EnvelopeTemplate.FieldValues[0].InitialValue);
         }
 
+        [Test]
+        public void EnvelopeTemplateFieldValue_SerializesOptionalDocumentKey()
+        {
+            var fieldValue = RequestModel.EnvelopeTemplateFieldValue.Create("f001", "ACME", "doc-1");
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(fieldValue);
+
+            Assert.That(json, Does.Contain("\"document_key\":\"doc-1\""));
+        }
+
         #endregion
 
         #region APIv2 2.19 surface
